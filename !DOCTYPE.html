@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Mi Familia</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', system-ui, sans-serif;
+      background-image: 
+        linear-gradient(rgba(0,0,0,0.35), rgba(0,0,0,0.35)),
+        url('famil.jpg');
+      background-size: cover;
+      background-position: center;
+      background-attachment: fixed;
+      background-repeat: no-repeat;
+      color: #1a1a1a;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 100px 20px 40px 20px;
+    }
+
+    .top-bar {
+      position: fixed;
+      top: 16px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      flex-direction: row;
+      gap: 10px;
+      background: rgba(255, 255, 255, 0.15);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(255,255,255,0.25);
+      border-radius: 100px;
+      padding: 10px 18px;
+      z-index: 999;
+      box-shadow: 0 8px 32px rgba(0,0,0,0.25);
+      animation: zumbido 0.6s ease-out;
+    }
+
+    @keyframes zumbido {
+      0%   { transform: translateX(-50%) scale(0.92); opacity: 0; }
+      30%  { transform: translateX(-50%) scale(1.04); opacity: 1; }
+      50%  { transform: translateX(-50%) scale(0.97); }
+      70%  { transform: translateX(-50%) scale(1.02); }
+      100% { transform: translateX(-50%) scale(1);    opacity: 1; }
+    }
+
+    .top-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      background: rgba(255,255,255,0.18);
+      border: 1px solid rgba(255,255,255,0.3);
+      border-radius: 50px;
+      padding: 8px 16px;
+      text-decoration: none;
+      color: #ffffff;
+      font-size: 11px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      white-space: nowrap;
+      letter-spacing: 0.3px;
+    }
+
+    .top-btn:hover {
+      background: rgba(255,255,255,0.32);
+      transform: translateY(-2px);
+      box-shadow: 0 4px 14px rgba(0,0,0,0.2);
+    }
+
+    .top-btn:active {
+      transform: translateY(0px);
+    }
+
+    .top-btn .top-icon {
+      font-size: 18px;
+      line-height: 1;
+    }
+
+    .top-btn .top-label {
+      font-size: 10px;
+      opacity: 0.85;
+      max-width: 80px;
+      text-align: center;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 480px;
+    }
+
+    header {
+      text-align: center;
+      margin-bottom: 48px;
+    }
+
+    header h1 {
+      font-size: 22px;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+      color: #ffffff;
+    }
+
+    header p {
+      font-size: 13px;
+      color: rgba(255,255,255,0.75);
+      margin-top: 6px;
+    }
+
+    .edit-toggle {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background: rgba(255,255,255,0.15);
+      border: 1px solid rgba(255,255,255,0.3);
+      border-radius: 10px;
+      padding: 12px 24px;
+      font-size: 13px;
+      font-weight: 500;
+      color: rgba(255,255,255,0.85);
+      cursor: pointer;
+      width: 100%;
+      transition: all 0.2s ease;
+      backdrop-filter: blur(8px);
+    }
+
+    .edit-toggle:hover {
+      background: rgba(255,255,255,0.25);
+      color: #fff;
+    }
+
+    .edit-toggle.active {
+      background: rgba(255,255,255,0.95);
+      color: #1a1a1a;
+    }
+
+    .edit-panel {
+      display: none;
+      flex-direction: column;
+      gap: 12px;
+      margin-bottom: 16px;
+      background: rgba(255,255,255,0.96);
+      border: 1px solid #e8e8e8;
+      border-radius: 14px;
+      padding: 24px;
+      backdrop-filter: blur(8px);
+    }
+
+    .edit-panel.visible {
+      display: flex;
+    }
+
+    .edit-panel h3 {
+      font-size: 13px;
+      font-weight: 600;
+      color: #999;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      margin-bottom: 4px;
+    }
+
+    .edit-field {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .edit-field label {
+      font-size: 12px;
+      color: #aaa;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .edit-field input {
+      background: #f8f8f6;
+      border: 1px solid #e8e8e8;
+      border-radius: 8px;
+      padding: 10px 14px;
+      font-size: 13px;
+      color: #1a1a1a;
+      outline: none;
+      transition: border-color 0.2s;
+      font-family: inherit;
+    }
+
+    .edit-field input:focus {
+      border-color: #aaa;
+      background: #fff;
+    }
+
+    .edit-field input::placeholder {
+      color: #ccc;
+    }
+
+    .save-btn {
+      background: #1a1a1a;
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      padding: 12px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      margin-top: 4px;
+      transition: background 0.2s;
+      font-family: inherit;
+    }
+
+    .save-btn:hover {
+      background: #333;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 30px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: #1a1a1a;
+      color: #fff;
+      padding: 12px 24px;
+      border-radius: 100px;
+      font-size: 13px;
+      opacity: 0;
+      transition: all 0.3s ease;
+      pointer-events: none;
+      white-space: nowrap;
+      z-index: 9999;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    footer {
+      text-align: center;
+      margin-top: 48px;
+      font-size: 11px;
+      color: rgba(255,255,255,0.45);
+    }
+
+    @media (max-width: 480px) {
+      .top-bar {
+        gap: 6px;
+        padding: 8px 12px;
+        top: 10px;
+      }
+      .top-btn {
+        padding: 6px 10px;
+      }
+      .top-btn .top-label {
+        max-width: 60px;
+        font-size: 9px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- BARRA FLOTANTE SUPERIOR -->
+  <div class="top-bar" id="top-bar">
+
+    <a id="top-btn-fotos" href="#" target="_blank" class="top-btn" onclick="handleClick(event, 'fotos')">
+      <span class="top-icon">📷</span>
+      <span class="top-label">Fotos</span>
+    </a>
+
+    <a id="top-btn-documentos" href="#" target="_blank" class="top-btn" onclick="handleClick(event, 'documentos')">
+      <span class="top-icon">📁</span>
+      <span class="top-label">Documentos</span>
+    </a>
+
+    <a id="top-btn-onedrive" href="#" target="_blank" class="top-btn" onclick="handleClick(event, 'onedrive')">
+      <span class="top-icon">☁️</span>
+      <span class="top-label">OneDrive</span>
+    </a>
+
+    <a id="top-btn-anamnesis" href="#" target="_blank" class="top-btn" onclick="handleClick(event, 'anamnesis')">
+      <span class="top-icon">🎨</span>
+      <span class="top-label">Anamnesis</span>
+    </a>
+
+  </div>
+
+  <!-- CONTENIDO PRINCIPAL -->
+  <div class="container">
+
+    <header>
+      <h1>Mi Familia 🏠</h1>
+      <p>Acceso rápido a tus archivos</p>
+    </header>
+
+    <!-- PANEL DE EDICIÓN -->
+    <div class="edit-panel" id="edit-panel">
+      <h3>Editar enlaces</h3>
+
+      <div class="edit-field">
+        <label>📷 Fotos Familia — URL</label>
+        <input type="url" id="input-fotos" placeholder="https://drive.google.com/..." />
+      </div>
+
+      <div class="edit-field">
+        <label>📁 Documentos Familia — URL</label>
+        <input type="url" id="input-documentos" placeholder="https://drive.google.com/..." />
+      </div>
+
+      <div class="edit-field">
+        <label>☁️ OneDrive-familiagutimon — URL</label>
+        <input type="url" id="input-onedrive" placeholder="https://onedrive.live.com/..." />
+      </div>
+
+      <div class="edit-field">
+        <label>🎨 anamnesiscreative — URL</label>
+        <input type="url" id="input-anamnesis" placeholder="https://..." />
+      </div>
+
+      <button class="save-btn" onclick="guardarURLs()">Guardar cambios</button>
+    </div>
+
+    <!-- BOTÓN EDITAR -->
+    <button class="edit-toggle" id="edit-toggle" onclick="toggleEdit()">
+      ✏️ Editar
+    </button>
+
+    <footer>
+      Los enlaces se guardan en este navegador
+    </footer>
+
+  </div>
+
+  <div class="toast" id="toast">✓ Guardado</div>
+
+  <script>
+    const KEYS = {
+      fotos:      'url_fotos_familia',
+      documentos: 'url_documentos_familia',
+      onedrive:   'url_onedrive_familia',
+      anamnesis:  'url_anamnesis_creative',
+    };
+
+    // Carga las URLs guardadas y las aplica a los botones superiores
+    function cargarURLs() {
+      Object.entries(KEYS).forEach(([id, storageKey]) => {
+        const url    = localStorage.getItem(storageKey) || '';
+        const topBtn = document.getElementById(`top-btn-${id}`);
+        const input  = document.getElementById(`input-${id}`);
+
+        if (topBtn) {
+          topBtn.href = url || '#';
+        }
+        if (input) {
+          input.value = url;
+        }
+      });
+    }
+
+    // Guarda las URLs de los inputs en localStorage
+    function guardarURLs() {
+      Object.entries(KEYS).forEach(([id, storageKey]) => {
+        const input = document.getElementById(`input-${id}`);
+        const url   = input.value.trim();
+        if (url) {
+          localStorage.setItem(storageKey, url);
+        } else {
+          localStorage.removeItem(storageKey);
+        }
+      });
+
+      cargarURLs();
+      mostrarToast('✓ Guardado correctamente');
+      cerrarEdit();
+    }
+
+    // Si no hay URL configurada avisa y abre el panel
+    function handleClick(event, id) {
+      const url = localStorage.getItem(KEYS[id]);
+      if (!url) {
+        event.preventDefault();
+        mostrarToast('⚠️ Configura un enlace primero');
+        abrirEdit();
+      }
+    }
+
+    let editAbierto = false;
+
+    function toggleEdit() {
+      editAbierto ? cerrarEdit() : abrirEdit();
+    }
+
+    function abrirEdit() {
+      editAbierto = true;
+      document.getElementById('edit-panel').classList.add('visible');
+      document.getElementById('edit-toggle').classList.add('active');
+      document.getElementById('edit-toggle').textContent = '✕ Cerrar';
+      // Rellena los inputs con los valores actuales
+      Object.entries(KEYS).forEach(([id, storageKey]) => {
+        const input = document.getElementById(`input-${id}`);
+        if (input) input.value = localStorage.getItem(storageKey) || '';
+      });
+    }
+
+    function cerrarEdit() {
+      editAbierto = false;
+      document.getElementById('edit-panel').classList.remove('visible');
+      document.getElementById('edit-toggle').classList.remove('active');
+      document.getElementById('edit-toggle').textContent = '✏️ Editar';
+    }
+
+    function mostrarToast(msg) {
+      const toast = document.getElementById('toast');
+      toast.textContent = msg;
+      toast.classList.add('show');
+      setTimeout(() => toast.classList.remove('show'), 2500);
+    }
+
+    cargarURLs();
+  </script>
+
+</body>
+</html>
